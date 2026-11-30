@@ -1,0 +1,14 @@
+{
+  "name": "weather-gardening-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Forecast-based gardening recommendations and frost notifications",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}
