@@ -1,0 +1,21 @@
+Day7 fleet maintenance CI verification
+======================================
+
+Environment: Node.js v22.13.0
+Commands run from Day7:
+  npm ci --no-audit --no-fund
+  npm run lint
+  npm test
+
+Result: clean install completed; ESLint exited 0; all 4 Node.js tests passed
+(4 pass, 0 fail).
+
+Intentional failure probe:
+  Node's built-in test runner asserted that a service due on 2026-12-01
+  should be "current", while the implementation correctly returned
+  "due_today".
+
+Observed result: 1 test failed, 0 passed; expected "current", actual
+"due_today"; process exit code 1. This demonstrates that a failing test
+causes the test command (and therefore the GitHub Actions job) to fail.
+The probe was run from stdin and is not included in the repository test suite.

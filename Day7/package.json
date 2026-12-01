@@ -1,0 +1,14 @@
+{
+  "name": "fleet-maintenance-ci",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fleet vehicle service health checks for the Day7 CI example",
+  "scripts": {
+    "lint": "eslint src test",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0"
+  }
+}
