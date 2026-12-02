@@ -1,0 +1,36 @@
+Day8 Linux troubleshooting verification
+=========================================
+
+Environment: Docker Desktop Linux container (Alpine Linux)
+Simulation: library lending HTTP listener on TCP 3000
+The WSL installation had only the docker-desktop distribution and no /bin/bash;
+the Linux checks therefore ran in an isolated container, not on host services.
+
+Five Linux diagnostic commands run:
+  ps -ef
+    Showed the existing Node listener as PID 1.
+  df -h /
+    Overlay filesystem had 952.5G available (0% reported used).
+  netstat -lntp
+    Showed :::3000 LISTEN, PID 1/node.
+  stat -c '%A %a %U:%G %n' /tmp/library-service.log
+    Returned -rw-r--r-- 644 root:root for the simulated log.
+  tail -n 10 /tmp/library-service.log
+    Showed: existing duplicate listener on :3000
+
+Failure reproduction:
+  Started a second HTTP listener on TCP 3000.
+  Observed: EADDRINUSE: listen EADDRINUSE: address already in use :::3000
+  Exit code: 1.
+
+Recovery and verification:
+  Stopped and replaced only the disposable container owning the test port.
+  netstat -lntp then showed the intended Node service listening on :::3000.
+  Log: recovered lending service listening on :3000
+  Log permissions: -rw-r--r-- 644 root:root.
+  HTTP check: 200 {"service":"library-lending","availability":true,"holds":true}
+  The container remained running after the request.
+
+No host service or process was changed. The 644 mode was acceptable for this
+non-sensitive throwaway test log; production logs should use permissions
+appropriate to the service account and any personal lending data they contain.
