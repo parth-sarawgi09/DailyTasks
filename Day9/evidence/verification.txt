@@ -1,0 +1,38 @@
+Day 9 browser/API networking verification
+==========================================
+
+Setup:
+  Node.js native HTTP servers, no external packages.
+  Browser origin: http://localhost:4173
+  API origin:     http://localhost:3000
+  Both resolve localhost to loopback; HTTP only (no TLS in this local demo).
+
+Automated checks:
+  node --test (run from Day9)
+  5 tests passed:
+    inventory threshold data and allowed-origin CORS header
+    JSON POST preflight response and Content-Type permission
+    available supplier accepts replenishment with HTTP 201
+    simulated supplier failure returns readable 503, request ID, Retry-After
+    unconfigured browser origin receives no Access-Control-Allow-Origin
+
+Browser request flow:
+  GET http://localhost:3000/api/inventory
+    HTTP 200; browser displayed 3 items and marked 2 below threshold.
+  OPTIONS http://localhost:3000/api/replenishments
+    HTTP 204; server log confirmed preflight for the configured UI origin.
+  Click Replenish for SKU KB-104 (Northstar Supply):
+  POST http://localhost:3000/api/replenishments
+    HTTP 503 Service Unavailable
+    JSON error code: supplier_unavailable
+    Retry-After: 30
+    Browser read X-Request-Id:
+      ce2fe7e2-096b-4e0d-b027-22e93fd1eb52
+    Same request ID appeared in the browser UI trace and API access log.
+
+Diagnosis:
+  The POST was accepted across the browser/API origin boundary and its HTTP
+  error body was readable by the browser. DNS, TCP, and CORS therefore worked.
+  This is the simulated supplier integration being unavailable, not a client
+  DNS/connection/TLS/CORS failure. TLS is not exercised because local URLs use
+  plain HTTP.

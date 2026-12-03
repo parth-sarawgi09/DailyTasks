@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Stockroom | Inventory manager</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Stockroom home">
+          <span class="brand-mark">S</span>
+          <span>stockroom<span class="brand-dot">.</span></span>
+        </a>
+        <span class="environment"><span class="environment-dot"></span> LOCAL DEMO</span>
+      </header>
+
+      <section class="intro">
+        <div>
+          <p class="eyebrow">OPERATIONS / INVENTORY</p>
+          <h1>Stock, in good shape.</h1>
+          <p class="intro-copy">Keep an eye on thresholds and get replenishment moving before shelves run dry.</p>
+        </div>
+        <div class="date-chip"><span class="date-icon">↻</span> Live inventory</div>
+      </section>
+
+      <section class="metrics" aria-label="Inventory summary">
+        <article class="metric-card">
+          <span class="metric-label">Tracked items</span>
+          <strong id="tracked-count">—</strong>
+          <span class="metric-note">Across your catalog</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Below threshold</span>
+          <strong id="low-count">—</strong>
+          <span class="metric-note"><span class="warning-dot"></span> Reorder recommended</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Supplier connection</span>
+          <strong class="connection-value"><span class="online-dot"></span> API online</strong>
+          <span class="metric-note">Last checked just now</span>
+        </article>
+      </section>
+
+      <section class="inventory-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">STOCK OVERVIEW</p>
+            <h2>Inventory items</h2>
+          </div>
+          <span id="item-total" class="item-total">Loading…</span>
+        </div>
+        <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">SKU</th>
+                <th scope="col">Available</th>
+                <th scope="col">Threshold</th>
+                <th scope="col">Supplier</th>
+                <th scope="col">Status</th>
+                <th scope="col"><span class="sr-only">Action</span></th>
+              </tr>
+            </thead>
+            <tbody id="inventory-rows">
+              <tr><td class="loading-cell" colspan="7">Connecting to inventory API…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="request-panel">
+        <div class="request-icon">↗</div>
+        <div>
+          <p class="eyebrow">REQUEST TRACE</p>
+          <p id="request-trace" class="trace-copy">Waiting for the first API response…</p>
+        </div>
+        <span id="trace-status" class="trace-status">PENDING</span>
+      </section>
+
+      <footer>
+        <span>Stockroom inventory manager</span>
+        <span>Threshold rule: available ≤ reorder point</span>
+      </footer>
+    </main>
+  </body>
+</html>

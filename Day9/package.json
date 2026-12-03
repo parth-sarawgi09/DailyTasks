@@ -1,0 +1,10 @@
+{
+  "name": "day9-inventory-network-debugging",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser-to-API networking and HTTP debugging for inventory replenishment",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}
