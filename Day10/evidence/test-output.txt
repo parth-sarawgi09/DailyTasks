@@ -1,0 +1,34 @@
+
+> day10-recipe-planning-tests@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: butter substitution applies the 0.75 quantity ratio
+ok 1 - butter substitution applies the 0.75 quantity ratio
+  ---
+  duration_ms: 1.954
+  ...
+# Subtest: allergen-tagged users are not offered incompatible oat milk
+ok 2 - allergen-tagged users are not offered incompatible oat milk
+  ---
+  duration_ms: 0.2208
+  ...
+# Subtest: grocery totals merge normalized names but keep unlike units separate
+ok 3 - grocery totals merge normalized names but keep unlike units separate
+  ---
+  duration_ms: 9.272
+  ...
+# Subtest: POST /api/grocery-list returns an aggregated grocery list
+ok 4 - POST /api/grocery-list returns an aggregated grocery list
+  ---
+  duration_ms: 46.252
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 197.0574
