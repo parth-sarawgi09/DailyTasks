@@ -1,0 +1,13 @@
+{
+  "name": "day11-weather-gardening-cache",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Redis caching for weather-aware gardening recommendations",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "redis": "^4.7.0"
+  }
+}
